@@ -4,6 +4,13 @@
   "description": "tree-sitter grammar for Emacs Lisp",
   "main": "bindings/node",
   "types": "bindings/node",
+  "exports": {
+    ".": "./bindings/node/index.js",
+    "./codegraph": {
+      "types": "./codegraph-plugin.d.ts",
+      "require": "./codegraph-plugin.cjs"
+    }
+  },
   "keywords": [
     "parser",
     "lexer"
@@ -14,7 +21,10 @@
     "binding.gyp",
     "bindings/node/*",
     "queries/*",
-    "src/**"
+    "src/**",
+    "*.wasm",
+    "codegraph-plugin.cjs",
+    "codegraph-plugin.d.ts"
   ],
   "scripts": {
     "ts-init": "tree-sitter init --update",

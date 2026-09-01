@@ -1,0 +1,28 @@
+name: Build WASM
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v1
+        with:
+          tree-sitter-ref: v0.25.0
+      - name: Build WASM grammar
+        run: tree-sitter build --wasm -o tree-sitter-elisp.wasm
+      - name: Publish per-commit WASM release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "wasm-${{ github.sha }}" tree-sitter-elisp.wasm \
+            --repo "${{ github.repository }}" \
+            --title "wasm build ${{ github.sha }}" \
+            --notes "Automated per-commit WASM build for the Emacs Lisp grammar."
