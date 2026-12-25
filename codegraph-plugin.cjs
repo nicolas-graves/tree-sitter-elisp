@@ -88,7 +88,7 @@ const elispExtractor = {
         ctx.createNode('namespace', feature, node, {
           qualifiedName: feature,
           signature: text(node, ctx.source),
-          exported: true,
+          isExported: true,
         });
       } else if (feature) {
         const imported = ctx.createNode('import', feature, featureNode, {
